@@ -1,0 +1,26 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install GNU Octave and its control package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave octave-control xvfb xauth fonts-freefont-otf
+      - name: Run the MATLAB code in Octave
+        working-directory: matlab
+        run: >
+          xvfb-run -a octave --no-gui --quiet --eval
+          "pkg load control; set(0, 'defaultfigurevisible', 'off'); ExportForCheck"
+      - run: pip install -r requirements.txt pytest
+      - name: Tests, including Python against the Octave matrices
+        run: pytest -v -rs
+      - name: Report and figures
+        run: python python/report.py
