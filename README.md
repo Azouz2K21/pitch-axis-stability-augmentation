@@ -15,7 +15,7 @@ Started as a graduate flight-control course project (AE8116, Toronto Metropolita
 
 The damper feeds pitch rate back to the elevator through a first-order actuator:
 
-$$\delta_{e,cmd} = \delta_{e,trim} + K_q\,q, \qquad \dot{\delta}_e = 15\,(\delta_{e,cmd} - \delta_e), \qquad K_q = 0.4\ \text{s}$$
+$$\delta_{e,cmd} = \delta_{e,trim} + K_q q, \qquad \dot{\delta}_e = 15 (\delta_{e,cmd} - \delta_e), \qquad K_q = 0.4\ \text{s}$$
 
 **Trim.** Newton's method finds the angle of attack, elevator and throttle that give zero
 acceleration in level flight. At 85 m/s: 0.86°, −10.20° and 0.0821 per engine.
